@@ -1,0 +1,598 @@
+<style>
+  /* 1. Ocultar elementos predeterminados de Blogger */
+  header, footer, .sidebar-container, .header-outer, .footer-outer, 
+  .blog-pager, .post-header, .post-footer, #comments, .comments, 
+  .date-header, .centered-top-container, .post-title {
+    display: none !important;
+  }
+  body, html, .content-outer, .content-inner, .main-outer, .main-inner, 
+  .post-outer, .post, .post-body, .columns {
+    background-color: var(--bg-principal, #f8f9fa) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 2. Variables y Estilos Salesianos */
+  :root {
+    --rojo-salesiano: #c8102e;
+    --amarillo-salesiano: #f1c40f;
+    --bg-principal: #f8f9fa;
+    --texto-color: #212529;
+    --texto-mutado: #495057;
+  }
+
+  [data-theme="dark"] {
+    --bg-principal: #121212;
+    --texto-color: #ffffff;
+    --texto-mutado: #d0d0d0;
+  }
+
+  body:not([data-theme="dark"]) p, 
+  body:not([data-theme="dark"]) .text-muted, 
+  body:not([data-theme="dark"]) .lead {
+    font-weight: 500 !important;
+    color: var(--texto-mutado) !important;
+  }
+
+  [data-theme="dark"] body, 
+  [data-theme="dark"] h1, 
+  [data-theme="dark"] h2, 
+  [data-theme="dark"] h3, 
+  [data-theme="dark"] h5, 
+  [data-theme="dark"] h6 {
+    color: var(--texto-color) !important;
+  }
+
+  [data-theme="dark"] .activity-card,
+  [data-theme="dark"] .activity-card h4,
+  [data-theme="dark"] .activity-card p,
+  [data-theme="dark"] .activity-card span:not(.badge) {
+    color: #111111 !important;
+  }
+
+  body {
+    background-color: var(--bg-principal) !important;
+    color: var(--texto-color) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+  }
+
+  .top-bar, .navbar-custom {
+    width: 100vw !important;
+    position: relative !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .top-bar {
+    background-color: var(--rojo-salesiano);
+    color: white;
+    font-size: 0.95rem;
+    padding: 10px 120px;
+  }
+
+  .navbar-custom {
+    background-color: #ffffff !important;
+    border-bottom: 3px solid var(--amarillo-salesiano);
+    padding: 8px 120px;
+    margin-bottom: 2rem;
+  }
+
+  .navbar-custom .navbar-brand span {
+    font-size: 0.95rem !important;
+    color: #212529 !important;
+  }
+
+  .navbar-custom .navbar-nav .nav-link {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+    color: #212529 !important;
+  }
+
+  .navbar-custom .navbar-nav .nav-link.active {
+    color: #d35400 !important;
+  }
+
+  .activity-card {
+    background: #ffffff !important;
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease;
+    height: 100%;
+  }
+
+  .activity-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .activity-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .activity-img-wrapper img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .admin-panel {
+    background: #ffffff;
+    border-radius: 16px;
+    border-left: 5px solid var(--rojo-salesiano);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+  }
+  [data-theme="dark"] .admin-panel {
+    background: #1e1e1e;
+    color: #ffffff;
+  }
+</style>
+
+<!--Bootstrap y FontAwesome-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></link>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"></link>
+
+<!--BARRA SUPERIOR ROJA-->
+<div class="top-bar d-flex justify-content-between align-items-center">
+  <div>
+    <i class="fas fa-map-marker-alt me-2"></i> Calle de las bóvedas 39-60, San Diego, Cartagena, Bolívar
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <a class="text-white" href="https://www.facebook.com/sdbantillas"><i class="fab fa-facebook-f"></i></a>
+    <a class="text-white" href="https://www.instagram.com/epscartagena/"><i class="fab fa-instagram"></i></a>
+    <a class="text-white" href="https://www.youtube.com/@escuelasprofesionalessales4092"><i class="fab fa-youtube"></i></a>
+    <button id="darkModeBtn" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 ms-2">
+      <i class="fas fa-moon me-1"></i> <span id="btnText">Modo Oscuro</span>
+    </button>
+  </div>
+</div>
+
+<!--MENÚ DE NAVEGACIÓN-->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://escuelasprosalesianas.blogspot.com/">
+      <span class="fw-bold">Escuelas Profesionales Salesianas | Don Bosco Tech</span>
+    </a>
+    <div class="ms-auto">
+      <ul class="navbar-nav flex-row gap-4 fw-semibold">
+        <li class="nav-item"><a class="nav-link" href="https://epscartagenapro.blogspot.com/p/escuelas-salesianas-eps-ocultamiento-de.html">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link active fw-bold" href="https://epscartagenapro.blogspot.com/p/actividades.html">ACTIVIDADES</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://epscartagenapro.blogspot.com/p/pagos.html">PAGOS</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://epscartagenapro.blogspot.com/p/factura.html">FACTURAS</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  
+  <div class="text-center mb-4 mt-3">
+    <span class="text-danger fw-bold small text-uppercase">Comunidad Educativo-Pastoral</span>
+    <h1 class="fw-bold display-5">Actividades y Próximos Eventos</h1>
+    <p class="text-muted lead fs-6">Espacios de formación técnica, espiritual y recreativa orientados bajo el carisma de Don Bosco en Cartagena.</p>
+  </div>
+
+  <!-- PANEL DE NOTIFICACIONES Y CONTROL DE ASISTENCIA (SÓLO DÁVILA) -->
+  <div id="panelNotificacionesDavila" class="mb-4 d-none">
+    <div class="admin-panel p-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h5 class="fw-bold text-dark mb-0">
+          <i class="fas fa-clipboard-list text-danger me-2"></i> Control de Asistencia de Estudiantes (Panel de Dávila)
+          <span id="cantNotificaciones" class="badge bg-danger rounded-pill ms-2">0</span>
+        </h5>
+        <button onclick="limpiarNotificaciones()" class="btn btn-sm btn-outline-secondary">
+          <i class="fas fa-trash-alt me-1"></i> Borrar Registros
+        </button>
+      </div>
+      <div id="listaNotificaciones" class="row g-2" style="max-height: 280px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- PANEL DE CREAR ACTIVIDAD (SÓLO DÁVILA) -->
+  <div id="panelCrearActividad" class="mb-5 d-none">
+    <div class="admin-panel p-4">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h4 class="fw-bold text-danger mb-0"><i class="fas fa-plus-circle me-2"></i> Crear Nueva Actividad</h4>
+        <span class="badge bg-danger">Administrador Dávila</span>
+      </div>
+      <form id="formNuevaActividad">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-bold">Título del Evento</label>
+            <input type="text" id="actTitulo" class="form-control" placeholder="Ej. Torneo Deportivo" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Fecha y Hora</label>
+            <input type="text" id="actFecha" class="form-control" placeholder="Ej. Viernes 10 de Septiembre" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-bold">Estado</label>
+            <select id="actEstado" class="form-select" required>
+              <option value="Próximo Evento">Próximo Evento</option>
+              <option value="Realizada">Realizada</option>
+            </select>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label small fw-bold">URL de la Imagen</label>
+            <input type="url" id="actImagen" class="form-control" placeholder="Ej. https://images.unsplash.com/..." required>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label small fw-bold">Descripción Corta</label>
+            <textarea id="actDescripcion" class="form-control" rows="2" placeholder="Describe brevemente..." required></textarea>
+          </div>
+          <div class="col-12 text-end">
+            <button type="submit" class="btn btn-danger fw-bold px-4">
+              <i class="fas fa-paper-plane me-1"></i> Publicar Actividad
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GRILLA DE ACTIVIDADES -->
+  <div class="row g-4 mb-5" id="contenedorActividades">
+
+    <!-- Actividad 8 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_8" data-titulo="Gran Lucernario y Clausura Navideña">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjq1quaSsWg9o5QdZs-KupbasEqpimRJboWiibPF5uXdHuV8DO7Ghk9sY-SRSTZhrJt6mo88eCnS6j32Hjy47QDIpBCOsvaeUy-GCDEbWT7SyVu49ymYD3-HtuyRU5ZvlvJRn-hhNJrH1TPncJakSHCnhkt0CqE92PzEaFoa4kM0BRNdoYpjRsaACNmbe1O/s1672/si.png" alt="Gran Lucernario">
+          <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2" style="z-index: 2;">Próximo Evento</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Viernes 27 de Noviembre, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Gran Lucernario y Clausura Navideña</h4>
+          <p class="text-muted small flex-grow-1">Celebración del encendido de luces navideñas, actos culturales y cierre del año lectivo en fraternidad salesiana.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 7 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_7" data-titulo="Encuentro Anual de Exalumnos Salesianos">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVo_xshytWd2obgNg_sG0XsgnohSq6pGpDgxcT3rEsB9B5CJCXnP8p2BpNIVD76A2Pz3za08gaX-EcwjX-7Nv_iDWqqVL0GFy1PsoPu5lx0lbDbBG37hyYPlH1blujpKJNxAPGtgNLwe18MBAy0X9ncGwrH3pK97myDvvkRrzgRxDhZYTu55DBgqtOGmH0/s1672/no.png" alt="Exalumnos">
+          <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2" style="z-index: 2;">Próximo Evento</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Sábado 24 de Octubre, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Encuentro Anual de Exalumnos Salesianos</h4>
+          <p class="text-muted small flex-grow-1">Reencuentro generacional para compartir experiencias, fortalecer la red de apoyo y recordar los años de formación en la institución.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 6 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_6" data-titulo="Feria de Ciencia, Tecnología e Innovación">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiEpxFsQJeG-xUsHmTZ_jVuFLZRIkFqB8ylCrTEBpf8Kh98ncLKEhi1JJu6Mckkuw1NgpvR2tG3ixRnXWv7lSECAagyk-ZPCcRu36GFBDjBZcTU7Ezt9_U92TjJzaEL4DkDgOVkPG_8u6mF7U4l5OVUMSyCN1Cma059BtGS5NV1X98rgeeDcQrV9x-rDl8t/s1672/trtrt.png" alt="Feria Ciencia">
+          <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2" style="z-index: 2;">Próximo Evento</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Sábado 12 de Septiembre, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Feria de Ciencia, Tecnología e Innovación</h4>
+          <p class="text-muted small flex-grow-1">Exposición de proyectos tecnológicos, prototipos y desarrollos técnicos creados por los estudiantes de Don Bosco Tech.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 5 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_5" data-titulo="Jornada Nacional Pruebas Saber 11 (ICFES)">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj04iszqzM7XirmFdHiw3tssU7jNukLePgTDSlrkanmT0GMGdmVqloJWwd_KpAqI2Y5kVVUCQo8mit6FBYuFK27QEV2GRsPqU0t9v3O7UzLGm9O9iyTB4BrJuVlY0xuWJY0-IKA6GB97k8eSR4pe-IGyGj9DwWtPoZ23WS0XFJWfDwpQhLsn0Xjr2R7dpFH/s1784/re.png" alt="ICFES">
+          <span class="badge bg-success position-absolute top-0 end-0 m-2" style="z-index: 2;">Realizada</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Domingo 26 de Julio, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Jornada Nacional Pruebas Saber 11 (ICFES)</h4>
+          <p class="text-muted small flex-grow-1">Presentación oficial de las pruebas de Estado por parte de los estudiantes de grado undécimo en la sede designada.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 4 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_4" data-titulo="Gran Apertura de Olimpiadas Marianas">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgik-ja0UEIWbb-Suc_VMMN1_iMUHsnTK4KjVnEPyeOq4VfAi-pyZoorUDr-VpsFzjsdVOoAnyvX7ON8z4_k3UnNKcMamhXFZLpbfalI974JF_o04SFYNMv0GtGll5zMkY_fRfaWValxdqhg9vJhkuJcmMzznl3vQpXRn34GUFqdezF5XYu8Yb1IUaRfny_/s1492/Sin%20t%C3%ADtulo.png" alt="Olimpiadas">
+          <span class="badge bg-success position-absolute top-0 end-0 m-2" style="z-index: 2;">Realizada</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Miércoles 15 de Julio, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Gran Apertura de Olimpiadas Marianas</h4>
+          <p class="text-muted small flex-grow-1">Competencias deportivas y lúdicas intercursos para promover la integración, la fraternidad y el espíritu salesiano en el patio.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 3 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_3" data-titulo="Celebración del Mes Mariano">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgF_ntc-_JdhyHwYB1YIESDICLj7qzRfXINfcDjO1rYwoao4ss64FoAfkOcz9nH92u4D-bRka5VxJnW_kWInJX1NZs3oEj0-EguD_o4cXZwIW5VBRVGcjCSZwd3gfe2LbItgtnQHFfS5cxJHJDI3HVYjBP0aUeuDGH74ZvCweZnhWOL_FDLxyTsHXMU2sER/s1823/ooo.png" alt="Mes Mariano">
+          <span class="badge bg-success position-absolute top-0 end-0 m-2" style="z-index: 2;">Realizada</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Viernes 15 de Mayo, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Celebración del Mes Mariano</h4>
+          <p class="text-muted small flex-grow-1">Momentos especiales de oración, reflexión y devoción mariana vividos con toda la comunidad estudiantil y salesiana.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 2 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_2" data-titulo="Prácticas en Talleres Industriales">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgwu6_aOMNuOO2qLS-8csiOTe0vWYABDrBUlgsXQlFASZQetsZXNx-RPwwC4RcZlHSfyNqnU5em7DLkHo4Gh9BMNJgj_Sgz6-R9x5DsCeZ3N2uibd2AZMDu6AlmJV3b2fGKIq21KFeHUnB_9x8L0vMP6cj8CJw8p7ayny7HOJ2plcFW2DpL8adRgsIVdTO9/s1622/ChatGPT%20Image%2026%20jul%202026,%2008_51_23%20p.m..png" alt="Talleres">
+          <span class="badge bg-success position-absolute top-0 end-0 m-2" style="z-index: 2;">Realizada</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Jueves 23 de Abril, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Prácticas en Talleres Industriales</h4>
+          <p class="text-muted small flex-grow-1">Desarrollo de competencias en metalistería, electricidad y sistemas, dignificando la labor técnica para el futuro laboral.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actividad 1 -->
+    <div class="col-md-6 col-lg-4 d-flex align-items-stretch tarjeta-fija" data-id="estatica_1" data-titulo="Izada de Bandera y Excelencia">
+      <div class="card activity-card p-3 w-100">
+        <div class="activity-img-wrapper mb-3">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAzs8d8Q6kN_OnWbyM4I7ak7VOTWKwtSQgDK0gy837uUfZV7l4FQRIwq5AziOtXDw0TtnLom3h4UWtxtvm0UD5jg5nQGUsAn4sga9OwPS2V0g3Fg1tdCeCvnFncIS8eVyKNoj3pmVsCT0y9B5QJHE_Y9dVBvrinYmD3Tb2oe1T3GW3GuaGQ0TCnCOdoneH/s1832/a5094d38-5650-468d-b854-531ccc68c845.png" alt="Izada">
+          <span class="badge bg-success position-absolute top-0 end-0 m-2" style="z-index: 2;">Realizada</span>
+        </div>
+        <div class="card-body p-2 d-flex flex-column">
+          <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> Lunes 30 de Marzo, 2026</span>
+          <h4 class="fw-bold h5 mb-2">Izada de Bandera y Excelencia</h4>
+          <p class="text-muted small flex-grow-1">Reconocimiento público al rendimiento académico, la disciplina y el sentido de pertenencia de los estudiantes destacados.</p>
+          <div class="btn-accion-slot"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTÓN DISCRETO DE ACCESO ADMINISTRATIVO (AL FINAL DE LA PÁGINA) -->
+  <div class="text-center my-5 py-3 border-top">
+    <button onclick="activarModoAdmin()" class="btn btn-sm btn-light text-muted border" style="font-size: 0.75rem;">
+      <i class="fas fa-lock me-1"></i> Acceso Administrador (Dávila)
+    </button>
+  </div>
+
+</div>
+
+<script>
+  // SISTEMA INTELIGENTE DE ROLES: 
+  // Por defecto el usuario es 'estudiante'. Si Dávila hace clic en el botón de abajo y pone la clave, se vuelve administrador.
+  let tipoVista = localStorage.getItem('eps_sesion_activa') || 'estudiante';
+  let esAdministrador = (tipoVista === 'davila');
+
+  // MODO OSCURO
+  const btn = document.getElementById('darkModeBtn');
+  const btnText = document.getElementById('btnText');
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    if(btnText) btnText.textContent = 'Modo Claro';
+  }
+  if(btn) {
+    btn.addEventListener('click', () => {
+      if (document.documentElement.getAttribute('data-theme') === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        btnText.textContent = 'Modo Oscuro';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        btnText.textContent = 'Modo Claro';
+      }
+    });
+  }
+
+  // APLICAR PERMISOS AL CARGAR LA PÁGINA SEGÚN EL ROL
+  document.addEventListener("DOMContentLoaded", function() {
+    const panelCrear = document.getElementById('panelCrearActividad');
+    const panelNotif = document.getElementById('panelNotificacionesDavila');
+
+    if (esAdministrador) {
+      if(panelCrear) panelCrear.classList.remove('d-none');
+      if(panelNotif) panelNotif.classList.remove('d-none');
+      cargarNotificacionesDavila();
+    } else {
+      if(panelCrear) panelCrear.remove();
+      if(panelNotif) panelNotif.remove();
+    }
+
+    // Gestionar tarjetas estáticas
+    const ocultas = JSON.parse(localStorage.getItem('eps_actividades_ocultas')) || [];
+    document.querySelectorAll('.tarjeta-fija').forEach(tarjeta => {
+      const id = tarjeta.getAttribute('data-id');
+      const titulo = tarjeta.getAttribute('data-titulo');
+      const estadoBadge = tarjeta.querySelector('.badge').textContent;
+      const slot = tarjeta.querySelector('.btn-accion-slot');
+
+      if (ocultas.includes(id)) {
+        tarjeta.remove();
+      } else {
+        if (esAdministrador) {
+          slot.innerHTML = `<button onclick="eliminarTarjetaEstatica('${id}')" class="btn btn-sm btn-outline-danger w-100 mt-3"><i class="fas fa-trash me-1"></i> Eliminar Evento</button>`;
+        } else {
+          if (estadoBadge.includes('Próximo Evento')) {
+            slot.innerHTML = `
+              <div class="mt-3 pt-2 border-top text-center">
+                <span class="small fw-bold text-muted d-block mb-1">¿Asistirás?:</span>
+                <button onclick="registrarAsistencia('${titulo}', 'Sí')" class="btn btn-sm btn-outline-success px-3 me-1"><i class="fas fa-check me-1"></i> Sí</button>
+                <button onclick="registrarAsistencia('${titulo}', 'No')" class="btn btn-sm btn-outline-danger px-3"><i class="fas fa-times me-1"></i> No</button>
+              </div>
+            `;
+          } else {
+            slot.innerHTML = '';
+          }
+        }
+      }
+    });
+
+    cargarActividadesPersonalizadas();
+  });
+
+  function activarModoAdmin() {
+    let clave = prompt('Ingrese la contraseña de Administrador:');
+    if (clave === 'davila2026' || clave === 'admin') {
+      localStorage.setItem('eps_sesion_activa', 'davila');
+      alert('¡Acceso concedido! Bienvenido Dávila.');
+      location.reload();
+    } else if (clave !== null) {
+      alert('Contraseña incorrecta.');
+    }
+  }
+
+  function registrarAsistencia(evento, respuesta) {
+    let notificaciones = JSON.parse(localStorage.getItem('eps_notificaciones_davila')) || [];
+    notificaciones.unshift({
+      usuario: 'Estudiante',
+      evento: evento,
+      asistencia: respuesta,
+      fecha: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+    });
+    localStorage.setItem('eps_notificaciones_davila', JSON.stringify(notificaciones));
+    alert('¡Tu respuesta "' + respuesta + '" ha sido registrada correctamente!');
+  }
+
+  function cargarNotificacionesDavila() {
+    const lista = document.getElementById('listaNotificaciones');
+    const contador = document.getElementById('cantNotificaciones');
+    let notificaciones = JSON.parse(localStorage.getItem('eps_notificaciones_davila')) || [];
+    if(contador) contador.textContent = notificaciones.length;
+    if(lista) {
+      if(notificaciones.length === 0) {
+        lista.innerHTML = '<p class="text-muted small text-center my-2">No hay registros de asistencia de estudiantes todavía.</p>';
+        return;
+      }
+      let html = '';
+      notificaciones.forEach(n => {
+        let badgeAsistenciaClass = n.asistencia === 'Sí' ? 'bg-success' : 'bg-danger';
+        let textoAsistencia = n.asistencia === 'Sí' ? 'asistirá al evento' : 'no asistirá al evento';
+        html += `
+          <div class="col-12">
+            <div class="p-2 rounded border small d-flex justify-content-between align-items-center bg-white shadow-sm">
+              <div>
+                <i class="fas fa-user-graduate text-danger me-1"></i> Un <strong>Estudiante</strong> indicó que <span class="badge ${badgeAsistenciaClass}">${n.asistencia}</span> (${textoAsistencia}) en: <em>${n.evento}</em>
+              </div>
+              <span class="text-muted" style="font-size: 0.75rem;"><i class="far fa-clock me-1"></i> ${n.fecha}</span>
+            </div>
+          </div>
+        `;
+      });
+      lista.innerHTML = html;
+    }
+  }
+
+  function limpiarNotificaciones() {
+    if(confirm('¿Deseas borrar todos los registros de asistencia?')) {
+      localStorage.removeItem('eps_notificaciones_davila');
+      location.reload();
+    }
+  }
+
+  function eliminarTarjetaEstatica(id) {
+    if (confirm('¿Deseas eliminar este evento?')) {
+      let ocultas = JSON.parse(localStorage.getItem('eps_actividades_ocultas')) || [];
+      ocultas.push(id);
+      localStorage.setItem('eps_actividades_ocultas', JSON.stringify(ocultas));
+      location.reload();
+    }
+  }
+
+  function cargarActividadesPersonalizadas() {
+    const guardadas = JSON.parse(localStorage.getItem('eps_actividades_creadas')) || [];
+    const contenedor = document.getElementById('contenedorActividades');
+    
+    guardadas.forEach((act, index) => {
+      const badgeColor = act.estado === 'Realizada' ? 'bg-success' : 'bg-warning text-dark';
+      let slotHTML = '';
+
+      if (esAdministrador) {
+        slotHTML = `<button onclick="eliminarActividadDinamica(${index})" class="btn btn-sm btn-outline-danger w-100 mt-3"><i class="fas fa-trash me-1"></i> Eliminar Evento</button>`;
+      } else {
+        if (act.estado === 'Próximo Evento') {
+          slotHTML = `
+            <div class="mt-3 pt-2 border-top text-center">
+              <span class="small fw-bold text-muted d-block mb-1">¿Asistirás?:</span>
+              <button onclick="registrarAsistencia('${act.titulo}', 'Sí')" class="btn btn-sm btn-outline-success px-3 me-1"><i class="fas fa-check me-1"></i> Sí</button>
+              <button onclick="registrarAsistencia('${act.titulo}', 'No')" class="btn btn-sm btn-outline-danger px-3"><i class="fas fa-times me-1"></i> No</button>
+            </div>
+          `;
+        }
+      }
+
+      const tarjeta = `
+        <div class="col-md-6 col-lg-4 d-flex align-items-stretch">
+          <div class="card activity-card p-3 w-100">
+            <div class="activity-img-wrapper mb-3">
+              <img src="${act.imagen}" alt="${act.titulo}" onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80'">
+              <span class="badge ${badgeColor} position-absolute top-0 end-0 m-2" style="z-index: 2;">${act.estado}</span>
+            </div>
+            <div class="card-body p-2 d-flex flex-column">
+              <span class="text-muted small mb-1"><i class="far fa-calendar-alt me-1"></i> ${act.fecha}</span>
+              <h4 class="fw-bold h5 mb-2">${act.titulo}</h4>
+              <p class="text-muted small flex-grow-1">${act.descripcion}</p>
+              ${slotHTML}
+            </div>
+          </div>
+        </div>
+      `;
+      if(contenedor) contenedor.insertAdjacentHTML('afterbegin', tarjeta);
+    });
+  }
+
+  function eliminarActividadDinamica(index) {
+    if (confirm('¿Deseas eliminar esta actividad?')) {
+      let guardadas = JSON.parse(localStorage.getItem('eps_actividades_creadas')) || [];
+      guardadas.splice(index, 1);
+      localStorage.setItem('eps_actividades_creadas', JSON.stringify(guardadas));
+      location.reload();
+    }
+  }
+
+  const form = document.getElementById('formNuevaActividad');
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nueva = {
+        titulo: document.getElementById('actTitulo').value,
+        fecha: document.getElementById('actFecha').value,
+        estado: document.getElementById('actEstado').value,
+        imagen: document.getElementById('actImagen').value,
+        descripcion: document.getElementById('actDescripcion').value
+      };
+      let guardadas = JSON.parse(localStorage.getItem('eps_actividades_creadas')) || [];
+      guardadas.push(nueva);
+      localStorage.setItem('eps_actividades_creadas', JSON.stringify(guardadas));
+      alert('¡Actividad creada con éxito!');
+      form.reset();
+      location.reload();
+    });
+  }
+</script>

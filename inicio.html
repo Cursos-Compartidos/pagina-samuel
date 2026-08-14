@@ -1,0 +1,306 @@
+<style>
+  /* 1. Ocultar los elementos predeterminados de Blogger que estorban */
+  header, footer, .sidebar-container, .header-outer, .footer-outer, 
+  .blog-pager, .post-header, .post-footer, #comments, .comments, 
+  .date-header, .centered-top-container, .post-title {
+    display: none !important;
+  }
+  body, html, .content-outer, .content-inner, .main-outer, .main-inner, 
+  .post-outer, .post, .post-body, .columns {
+    background-color: var(--bg-principal, #f8f9fa) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 2. Estilos personalizados del Portal Salesiano */
+  :root {
+    --rojo-salesiano: #c8102e;
+    --amarillo-salesiano: #f1c40f;
+    --bg-principal: #f8f9fa;
+    --bg-tarjetas: #ffffff;
+    --texto-color: #212529;
+    --texto-mutado: #495057;
+  }
+
+  [data-theme="dark"] {
+    --bg-principal: #121212;
+    --bg-tarjetas: #1e1e1e;
+    --texto-color: #ffffff;
+    --texto-mutado: #d0d0d0;
+  }
+
+  body:not([data-theme="dark"]) p, 
+  body:not([data-theme="dark"]) .text-muted, 
+  body:not([data-theme="dark"]) .lead {
+    font-weight: 500 !important;
+    color: var(--texto-mutado) !important;
+  }
+
+  [data-theme="dark"] body, 
+  [data-theme="dark"] p, 
+  [data-theme="dark"] span:not(.text-danger):not(.text-warning), 
+  [data-theme="dark"] h1, 
+  [data-theme="dark"] h2, 
+  [data-theme="dark"] h3, 
+  [data-theme="dark"] h4, 
+  [data-theme="dark"] h5, 
+  [data-theme="dark"] h6,
+  [data-theme="dark"] .text-muted,
+  [data-theme="dark"] .text-dark {
+    color: var(--texto-color) !important;
+  }
+
+  body {
+    background-color: var(--bg-principal) !important;
+    color: var(--texto-color) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  .top-bar, .navbar-custom {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .top-bar {
+    background-color: var(--rojo-salesiano);
+    color: white;
+    font-size: 0.85rem;
+    padding: 8px 40px;
+  }
+
+  .navbar-custom {
+    background-color: var(--bg-tarjetas, #ffffff);
+    border-bottom: 3px solid var(--amarillo-salesiano);
+    padding: 8px 40px;
+    margin-bottom: 2rem;
+  }
+
+  /* Ajuste de tamaño y espaciado para que no se bajen los elementos */
+  .navbar-custom .navbar-brand span {
+    font-size: 0.85rem !important;
+  }
+
+  .navbar-custom .navbar-nav .nav-link {
+    font-size: 0.75rem !important;
+    padding: 0.2rem 0.3rem !important;
+    letter-spacing: 0.2px;
+  }
+
+  .section-divider {
+    border-top: 3px solid var(--rojo-salesiano);
+    border-bottom: 2px solid var(--amarillo-salesiano);
+    margin: 40px 0;
+  }
+</style>
+
+<!--Importamos Bootstrap 5 y FontAwesome-->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<!--BARRA SUPERIOR ROJA-->
+<div class="top-bar d-flex justify-content-between align-items-center">
+  <div>
+    <i class="fas fa-map-marker-alt me-2"></i> Calle de las bóvedas 39-60, San Diego, Cartagena, Bolívar
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <a class="text-white" href="#"><i class="fab fa-facebook-f"></i></a>
+    <a class="text-white" href="#"><i class="fab fa-instagram"></i></a>
+    <a class="text-white" href="#"><i class="fab fa-youtube"></i></a>
+    <button class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 ms-2" id="darkModeBtn">
+      <i class="fas fa-moon me-1"></i> <span id="btnText">Modo Oscuro</span>
+    </button>
+  </div>
+</div>
+
+<!--MENÚ DE NAVEGACIÓN-->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+  <div class="container-fluid px-0">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <span class="fw-bold text-dark">Escuelas Profesionales Salesianas | Don Bosco Tech</span>
+    </a>
+    <div class="ms-auto">
+      <ul class="navbar-nav flex-row gap-2 fw-semibold align-items-center">
+        <li class="nav-item"><a class="nav-link text-warning active" href="https://escuelasprosalesianas.blogspot.com/p/inicio.html">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="https://escuelasprosalesianas.blogspot.com/p/actividades.html">ACTIVIDADES</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="https://escuelasprosalesianas.blogspot.com/p/metodos-de-pagos.html">MÉTODOS DE PAGO</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="https://escuelasprosalesianas.blogspot.com/p/facturas.html">FACTURAS</a></li>
+        <li class="nav-item"><a class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1 ms-1 text-nowrap" style="font-size: 0.75rem;" href="URL_PAGINA_LOGIN">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <!--SESIÓN ACTIVA-->
+  <div class="card border-0 shadow-sm p-3 mb-5 rounded-4 d-flex flex-row justify-content-between align-items-center" style="background: var(--bg-tarjetas);">
+    <div>
+      <span class="text-muted small text-uppercase fw-bold">Portal Institucional:</span>
+      <h5 class="mb-0 fw-bold">Bienvenido a la Página de Inicio Oficial</h5>
+    </div>
+  </div>
+
+  <!--SECCIÓN 1: ¿QUIÉNES SOMOS? + IMAGEN DE AGUINALDO-->
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <span class="text-danger fw-bold small text-uppercase">Identidad Institucional</span>
+      <h2 class="fw-bold display-6 mb-3">¿Quiénes Somos?</h2>
+      <p class="text-muted lead fs-6">
+        Las Escuelas Profesionales Salesianas es una comunidad educativo pastoral, dirigida por la Congregación Salesiana, que ofrece un servicio educativo integral a la juventud de Cartagena, especialmente a niños, niñas y jóvenes en situación de alto riesgo, a través de la educación preescolar, básica primaria, básica secundaria, media técnica; y educación para el trabajo y desarrollo humano (Don Bosco Tech), formando buenos cristianos y honrados ciudadanos.</p>
+    </div>
+    <div class="col-lg-6 text-center">
+      <div class="card shadow-sm border-0 p-3 rounded-4 mx-auto" style="background: var(--bg-tarjetas); max-width: 550px;">
+        <div class="p-3 bg-light rounded-3 text-center">
+          <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhutQ5SV9O-jMEW4AzJhjhiotWo74GmS1JRx9VzP1lrl2KuCObnwYUBcmpH8yzfmdZrhn4AqFib8rrMXSrfUkQC4Pani7-VI2VZTPnUK7Atgnh-qqkPuE8lfHtit9CWohtHc1D8x8AdKUGObxPHgMCiMG1_r7dwDi3OKlwbwtwJAqWz3tec6zRTcNFvI6Cb/s1536/pro.jpg" target="_blank">
+            <img alt="Aguinaldo 2026" border="0" class="img-fluid rounded shadow-sm" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhutQ5SV9O-jMEW4AzJhjhiotWo74GmS1JRx9VzP1lrl2KuCObnwYUBcmpH8yzfmdZrhn4AqFib8rrMXSrfUkQC4Pani7-VI2VZTPnUK7Atgnh-qqkPuE8lfHtit9CWohtHc1D8x8AdKUGObxPHgMCiMG1_r7dwDi3OKlwbwtwJAqWz3tec6zRTcNFvI6Cb/s1536/pro.jpg" style="height: auto; width: 100%;" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!--SECCIÓN 2: PROPUESTA PASTORAL-->
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-6 mb-4 mb-lg-0">
+      <span class="text-danger fw-bold small text-uppercase">Acción Formativa</span>
+      <h2 class="fw-bold display-6 mb-3">Propuesta Pastoral 2026</h2>
+      <p class="text-muted lead fs-6">
+        La propuesta pastoral es concebida como la idea fuerza que dinamiza la acción educativa-pastoral de las comunidades educativas. Por otra parte, en el vínculo de comunión pastoral entre las inspectorías FMA y SDB de la Colombia salesiana.
+      </p>
+    </div>
+    <div class="col-lg-6">
+      <div class="ratio ratio-16x9 shadow-sm rounded-4 overflow-hidden">
+        <iframe allowfullscreen="" src="https://www.youtube.com/embed/87bbVYb1v9c" title="Propuesta Pastoral"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!--SECCIÓN 3: UBICACIÓN CENTRADA-->
+  <div class="text-center mb-4">
+    <span class="text-danger fw-bold small text-uppercase">Escuela Profesional Salesianas</span>
+    <h2 class="fw-bold display-6">Ubicación</h2>
+  </div>
+
+  <div class="row justify-content-center align-items-center mb-5 g-4">
+    <div class="col-lg-5 text-center">
+      <div class="card border-0 shadow-sm p-3 rounded-4 mx-auto" style="background: var(--bg-tarjetas);">
+        <div class="p-2 bg-light rounded-3 text-center">
+          <img alt="Ubicación Salesiana" class="img-fluid rounded shadow-sm" src="https://caracol.com.co/resizer/hzVcUSgUhTms6VhcSXqPa8mic6g=/arc-photo-prisaradioco/arc2-prod/public/SKWTKSTBV5PETAGN6OKITUVIAQ.jpg" style="height: auto; object-fit: cover; width: 100%;" />
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center">
+      <div class="card border-0 shadow-sm p-2 rounded-4 overflow-hidden mx-auto" style="background: var(--bg-tarjetas);">
+        <div class="ratio ratio-16x9">
+          <iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3924.2505545934575!2d-75.5472301!3d10.4285718!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef62f993b670499%3A0x4dda4aa9f35e44a7!2sEscuelas%20Profesionales%20Salesianas!5e0!3m2!1ses-HN!4v1710000000000" style="border: 0;"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="section-divider"></div>
+
+  <!--SECCIÓN 4: EQUIPO DE DESARROLLO-->
+  <div class="text-center mb-5 mt-5">
+    <span class="text-danger fw-bold small text-uppercase">Equipo de Desarrollo</span>
+    <h2 class="fw-bold display-6">Integrantes del Proyecto</h2>
+  </div>
+
+  <style>
+    .fixed-card {
+      background: var(--bg-tarjetas);
+      border-radius: 16px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.05);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .fixed-img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--rojo-salesiano);
+      margin-bottom: 20px;
+    }
+  </style>
+
+  <div class="row g-4 justify-content-center mb-4">
+    <div class="col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="fixed-card w-100">
+        <img alt="Melanie Marín Montoya" class="fixed-img" src="URL_DE_TU_FOTO_1.jpg" />
+        <h5 class="fw-bold mb-1" style="font-size: 1.1rem;">Melanie Marín Montoya</h5>
+        <span class="text-muted small">Admin Financiera</span>
+      </div>
+    </div>
+    <div class="col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="fixed-card w-100">
+        <img alt="Samuel Elías Davila Matute" class="fixed-img" src="URL_DE_TU_FOTO_2.jpg" />
+        <h5 class="fw-bold mb-1" style="font-size: 1.1rem;">Samuel Elías Davila Matute</h5>
+        <span class="text-muted small">Admin Actividades</span>
+      </div>
+    </div>
+    <div class="col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="fixed-card w-100">
+        <img alt="Karol Tatiana Sanabria Rojas" class="fixed-img" src="URL_DE_TU_FOTO_3.jpg" />
+        <h5 class="fw-bold mb-1" style="font-size: 1.1rem;">Karol Tatiana Sanabria Rojas</h5>
+        <span class="text-muted small">Estudiante</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 justify-content-center mb-5">
+    <div class="col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="fixed-card w-100">
+        <img alt="Samuel David Doria Ospino" class="fixed-img" src="URL_DE_TU_FOTO_4.jpg" />
+        <h5 class="fw-bold mb-1" style="font-size: 1.1rem;">Samuel David Doria Ospino</h5>
+        <span class="text-muted small">Estudiante</span>
+      </div>
+    </div>
+    <div class="col-md-4 col-lg-3 d-flex align-items-stretch">
+      <div class="fixed-card w-100">
+        <img alt="Valerie Sofia Torne Barrios" class="fixed-img" src="URL_DE_TU_FOTO_IMAGENES.jpg" />
+        <h5 class="fw-bold mb-1" style="font-size: 1.1rem;">Valerie Sofia Torne Barrios</h5>
+        <span class="text-muted small">Estudiante</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('darkModeBtn');
+    const btnText = document.getElementById('btnText');
+    
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if(btnText) btnText.textContent = 'Modo Claro';
+    }
+
+    if(btn) {
+      btn.addEventListener('click', () => {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+          btnText.textContent = 'Modo Oscuro';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          btnText.textContent = 'Modo Claro';
+        }
+      });
+    }
+  </script>
+</div>

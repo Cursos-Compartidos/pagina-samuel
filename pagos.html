@@ -1,0 +1,345 @@
+<style>
+  /* 1. Ocultar los elementos de Blogger que estorban */
+  header, footer, .sidebar-container, .header-outer, .footer-outer, 
+  .blog-pager, .post-header, .post-footer, #comments, .comments, 
+  .date-header, .centered-top-container, .post-title {
+    display: none !important;
+  }
+  body, html, .content-outer, .content-inner, .main-outer, .main-inner, 
+  .post-outer, .post, .post-body, .columns {
+    background-color: var(--bg-principal, #f8f9fa) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* 2. Estilos personalizados del Portal Salesiano */
+  :root {
+    --rojo-salesiano: #c8102e;
+    --amarillo-salesiano: #f1c40f;
+    --bg-principal: #f8f9fa;
+    --texto-color: #212529;
+    --texto-mutado: #495057;
+    --card-bg: #ffffff;
+    --card-border: rgba(0,0,0,0.08);
+    --alert-bg: #f8f9fa;
+    --alert-text: #212529;
+    --input-bg: #ffffff;
+    --input-text: #212529;
+    --input-border: #ced4da;
+  }
+
+  [data-theme="dark"] {
+    --bg-principal: #121212;
+    --texto-color: #f8f9fa;
+    --texto-mutado: #cbd5e1;
+    --card-bg: #1e1e1e;
+    --card-border: #333333;
+    --alert-bg: #2a2a2a;
+    --alert-text: #e2e8f0;
+    --input-bg: #2a2a2a;
+    --input-text: #ffffff;
+    --input-border: #444444;
+  }
+
+  body:not([data-theme="dark"]) p, 
+  body:not([data-theme="dark"]) .text-muted, 
+  body:not([data-theme="dark"]) .lead {
+    font-weight: 500 !important;
+    color: var(--texto-mutado) !important;
+  }
+
+  body {
+    background-color: var(--bg-principal) !important;
+    color: var(--texto-color) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--texto-color) !important;
+  }
+
+  .payment-card, .credentials-card {
+    background-color: var(--card-bg) !important;
+    border-radius: 16px;
+    box-shadow: 0 6px 12px var(--card-border);
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    height: 100%;
+    color: var(--texto-color) !important;
+  }
+
+  .payment-card p, .payment-card strong, .payment-card span {
+    color: var(--texto-color) !important;
+  }
+
+  .payment-card .text-muted {
+    color: var(--texto-mutado) !important;
+  }
+
+  .custom-alert {
+    background-color: var(--alert-bg) !important;
+    color: var(--alert-text) !important;
+    border: 1px solid var(--card-border) !important;
+  }
+
+  .form-control, .form-select {
+    background-color: var(--input-bg) !important;
+    color: var(--input-text) !important;
+    border-color: var(--input-border) !important;
+  }
+
+  .form-control::placeholder {
+    color: var(--texto-mutado) !important;
+    opacity: 0.7;
+  }
+
+  .form-label {
+    color: var(--texto-color) !important;
+  }
+
+  .top-bar, .navbar-custom {
+    width: 100vw !important;
+    position: relative !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    box-sizing: border-box !important;
+  }
+
+  .top-bar {
+    background-color: var(--rojo-salesiano);
+    color: white;
+    font-size: 0.95rem;
+    padding: 10px 120px;
+  }
+
+  .navbar-custom {
+    background-color: #ffffff !important;
+    border-bottom: 3px solid var(--amarillo-salesiano);
+    padding: 8px 120px;
+    margin-bottom: 2rem;
+  }
+
+  .navbar-custom .navbar-brand span {
+    font-size: 0.95rem !important;
+    color: #212529 !important;
+  }
+
+  .navbar-custom .navbar-nav .nav-link {
+    font-size: 0.85rem !important;
+    letter-spacing: 0.5px;
+    color: #212529 !important;
+  }
+
+  .navbar-custom .navbar-nav .nav-link.active {
+    color: #d35400 !important;
+  }
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"></link>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"></link>
+
+<div class="top-bar d-flex justify-content-between align-items-center">
+  <div>
+    <i class="fas fa-map-marker-alt me-2"></i> Calle de las bóvedas 39-60, San Diego, Cartagena, Bolívar
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <a class="text-white" href="#"><i class="fab fa-facebook-f"></i></a>
+    <a class="text-white" href="#"><i class="fab fa-instagram"></i></a>
+    <a class="text-white" href="#"><i class="fab fa-youtube"></i></a>
+    <button id="darkModeBtn" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1 ms-2">
+      <i class="fas fa-moon me-1"></i> <span id="btnText">Modo Oscuro</span>
+    </button>
+  </div>
+</div>
+
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="https://escuelasprosalesianas.blogspot.com/">
+      <span class="fw-bold">Escuelas Profesionales Salesianas | Don Bosco Tech</span>
+    </a>
+    <div class="ms-auto">
+      <ul class="navbar-nav flex-row gap-4 fw-semibold">
+        <li class="nav-item"><a class="nav-link" href="https://proyectosalesianasctg.blogspot.com/p/inicio_01167642536.html">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://proyectosalesianasctg.blogspot.com/p/actividades_01714406755.html">ACTIVIDADES</a></li>
+        <li class="nav-item"><a class="nav-link active fw-bold" href="https://proyectosalesianasctg.blogspot.com/p/pagos_01058469421.html">PAGOS</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://proyectosalesianasctg.blogspot.com/p/facturas_01633989912.html">FACTURAS</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <div class="text-center mb-5 mt-3">
+    <span class="text-danger fw-bold small text-uppercase">Tesorería y Administración Salesiana</span>
+    <h1 class="fw-bold display-5">Métodos y Canales de Pago</h1>
+    <p class="text-muted lead fs-6">Realiza tus aportes institucionales o pagos de servicios educativos de forma segura a través de nuestras cuentas autorizadas.</p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4 d-flex align-items-stretch">
+      <div class="card payment-card p-4 w-100 border-top border-4 border-success">
+        <div class="text-center mb-3"><i class="fas fa-university fa-3x text-success"></i></div>
+        <h3 class="fw-bold h5 text-center mb-3">Bancolombia</h3>
+        <p class="small mb-2"><strong>Tipo de Cuenta:</strong> Ahorros</p>
+        <p class="small mb-2"><strong>N° de Cuenta:</strong> 583-000012-34</p>
+        <p class="small mb-3"><strong>Titular:</strong> Esc. Prof. Salesianas</p>
+        <div class="alert custom-alert small p-2 mt-auto">
+          <i class="fas fa-info-circle text-success me-1"></i> Acepta transferencias por App y pagos en corresponsales bancarios.
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 d-flex align-items-stretch">
+      <div class="card payment-card p-4 w-100 border-top border-4 border-danger">
+        <div class="text-center mb-3"><i class="fas fa-mobile-alt fa-3x text-danger"></i></div>
+        <h3 class="fw-bold h5 text-center mb-3">Nequi</h3>
+        <p class="small mb-2"><strong>Plataforma:</strong> Billetera Digital</p>
+        <p class="small mb-2"><strong>N° de Celular:</strong> 310 456 7890</p>
+        <p class="small mb-3"><strong>Titular:</strong> Tesorería Salesiana</p>
+        <div class="alert custom-alert small p-2 mt-auto">
+          <i class="fas fa-info-circle text-danger me-1"></i> Transferencias inmediatas sin costo adicional.
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 d-flex align-items-stretch">
+      <div class="card payment-card p-4 w-100 border-top border-4 border-warning">
+        <div class="text-center mb-3"><i class="fas fa-piggy-bank fa-3x text-warning"></i></div>
+        <h3 class="fw-bold h5 text-center mb-3">Davivienda</h3>
+        <p class="small mb-2"><strong>Tipo de Cuenta:</strong> Corriente</p>
+        <p class="small mb-2"><strong>N° de Cuenta:</strong> 045-89123-4</p>
+        <p class="small mb-3"><strong>Titular:</strong> Don Bosco Tech Cartagena</p>
+        <div class="alert custom-alert small p-2 mt-auto">
+          <i class="fas fa-info-circle text-warning me-1"></i> Habilitado para pagos ventanilla física.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="avisoSamuelDavila" class="row justify-content-center mb-5 d-none">
+    <div class="col-lg-8">
+      <div class="card payment-card p-4 border-top border-4 border-warning text-center">
+        <div class="text-warning mb-3"><i class="fas fa-user-shield fa-3x"></i></div>
+        <h3 class="fw-bold h5 mb-2">Modo Solo Consulta - Samuel Dávila</h3>
+        <p class="text-muted small mb-0">Como Administrador de Actividades, tienes habilitada únicamente la lectura de cuentas bancarias.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULARIO DE ENVÍO DE COMPROBANTE -->
+  <div class="row justify-content-center mb-5" id="seccionSubirComprobante">
+    <div class="col-lg-8">
+      <div class="card payment-card p-4 border-top border-4 border-primary">
+        <h3 class="fw-bold h5 mb-3 text-center"><i class="fas fa-file-upload me-2 text-primary"></i>¿Pagaste en Ventanilla Física o Banco? Sube tu Comprobante</h3>
+        <p class="text-muted small text-center mb-4">Adjunta tu recibo y selecciona el concepto correspondiente para validación inmediata.</p>
+        
+        <form id="formComprobante" onsubmit="enviarComprobante(event)">
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Nombre del Estudiante o Titular</label>
+            <input type="text" id="inpEstudiante" class="form-control form-control-sm" placeholder="Ej. Samuel Doria" required>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label small fw-bold">Concepto a Pagar</label>
+              <select id="inpConcepto" class="form-select form-select-sm" required>
+                <option value="Pensión Mes de Julio">Pensión Mes de Julio ($180.000)</option>
+                <option value="Pensión Mes de Agosto">Pensión Mes de Agosto ($180.000)</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small fw-bold">Banco de Destino</label>
+              <select class="form-select form-select-sm">
+                <option>Bancolombia</option>
+                <option>Davivienda</option>
+                <option>Nequi</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-bold">Adjuntar Imagen o PDF del Recibo Físico</label>
+            <input type="file" class="form-control form-control-sm" accept="image/*,.pdf" required>
+          </div>
+          <button type="submit" class="btn btn-danger w-100 btn-sm fw-bold"><i class="fas fa-paper-plane me-1"></i> Enviar Comprobante a Tesorería</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALERTA DE NOTIFICACIÓN FLOTANTE PARA MELANIE -->
+  <div id="toastNotificacion" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1050; display: none;">
+    <div class="toast show bg-dark text-white border-danger shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header bg-danger text-white">
+        <i class="fas fa-bell me-2"></i>
+        <strong class="me-auto">Alerta para Melanie Marín</strong>
+        <small>Justo ahora</small>
+        <button type="button" class="btn-close btn-close-white" onclick="cerrarToast()"></button>
+      </div>
+      <div class="toast-body" id="toastMensaje">
+        ¡Nuevo comprobante recibido!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('darkModeBtn');
+    const btnText = document.getElementById('btnText');
+    
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if(btnText) btnText.textContent = 'Modo Claro';
+    }
+
+    if(btn) {
+      btn.addEventListener('click', () => {
+        if (document.documentElement.getAttribute('data-theme') === 'dark') {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('theme', 'light');
+          btnText.textContent = 'Modo Oscuro';
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem('theme', 'dark');
+          btnText.textContent = 'Modo Claro';
+        }
+      });
+    }
+
+    const rolGuardado = sessionStorage.getItem('eps_rol');
+    if (rolGuardado === 'admin_actividades') {
+      document.getElementById('seccionSubirComprobante').classList.add('d-none');
+      document.getElementById('avisoSamuelDavila').classList.remove('d-none');
+    }
+
+    function enviarComprobante(e) {
+      e.preventDefault();
+      const estudiante = document.getElementById('inpEstudiante').value;
+      const concepto = document.getElementById('inpConcepto').value;
+
+      const pagosSubidos = JSON.parse(localStorage.getItem('eps_pagos_subidos') || '[]');
+      
+      const ahora = new Date();
+      const fechaFormateada = ahora.toLocaleDateString() + ' - ' + ahora.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      pagosSubidos.push({
+        estudiante: estudiante.toLowerCase().trim(),
+        concepto: concepto,
+        fecha: fechaFormateada
+      });
+
+      localStorage.setItem('eps_pagos_subidos', JSON.stringify(pagosSubidos));
+
+      // CORRECCIÓN AQUÍ: Sintaxis correcta de innerHTML con plantilla de texto
+      document.getElementById('toastMensaje').innerHTML = `El usuario <strong>${estudiante}</strong> ha subido el comprobante de pago para <strong>${concepto}</strong>. Pendiente de validación en Facturas.`;
+      document.getElementById('toastNotificacion').style.display = 'block';
+
+      document.getElementById('formComprobante').reset();
+    }
+
+    function cerrarToast() {
+      document.getElementById('toastNotificacion').style.display = 'none';
+    }
+  </script>
+</div>
